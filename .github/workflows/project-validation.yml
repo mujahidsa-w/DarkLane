@@ -1,0 +1,49 @@
+name: DARKLANE Project Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-project-scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Unreal project descriptor
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          project = Path("DarkLane.uproject")
+          data = json.loads(project.read_text(encoding="utf-8"))
+          assert data.get("FileVersion") == 3, "Unexpected .uproject FileVersion"
+          modules = data.get("Modules", [])
+          assert any(m.get("Name") == "DarkLane" for m in modules), "DarkLane module missing"
+          print("Unreal project descriptor: valid JSON and module declaration found")
+          PY
+
+      - name: Verify required source and configuration files
+        run: |
+          test -f Source/DarkLane.Target.cs
+          test -f Source/DarkLaneEditor.Target.cs
+          test -f Source/DarkLane/DarkLane.Build.cs
+          test -f Source/DarkLane/DarkLane.cpp
+          test -f Source/DarkLane/DLGameMode.h
+          test -f Source/DarkLane/DLGameMode.cpp
+          test -f Config/DefaultEngine.ini
+          test -f Config/DefaultGame.ini
+          echo "Required project scaffold files are present"
+
+      - name: Check whitespace and conflict markers
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
+            echo "Merge conflict markers found"
+            exit 1
+          fi
+          git diff --check
