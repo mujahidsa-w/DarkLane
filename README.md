@@ -2,49 +2,44 @@
 
 **OWN THE STREETS.**
 
-DARKLANE is an open-world, Gulf-inspired driving game in development for **Unreal Engine 5**, targeting **Android and iOS**.
+DARKLANE is a Gulf-inspired open-world driving game in development for **Android and iOS**, built with **Godot 4**.
 
-## Current repository status
+## Current status
 
-The repository now contains an initial Unreal project descriptor, a minimal C++ runtime module, a native lobby navigation UI shell, baseline Android/iOS configuration, Git LFS rules for Unreal binaries, production documentation, and a GitHub Actions scaffold-validation workflow.
+The repository is being migrated from an Unreal Engine scaffold to Godot 4. The first Godot milestone is a responsive main-menu shell and a Linux-based automated project validation workflow.
 
-**Important:** this is a source scaffold, not yet a verified playable build. It does not contain a completed lobby map, vehicle assets, final UI, packaged Android/iOS builds, or genuine in-engine screenshots. The C++ project has not yet been compiled in Unreal Editor. GitHub Actions currently validates the descriptor and required source/config files; it is not an Unreal build runner.
+This is not yet a playable driving game. There is no completed 3D world, vehicle physics, multiplayer, or mobile release build. GitHub Actions validates and launches the Godot project headlessly; it does not prove visual quality on a real phone.
 
 ## Creative direction
 
-- A believable Gulf-inspired open world with a distinctive sense of place.
-- Realistic-feeling cars, handling, drifting, street races, and vehicle customization.
-- Premium, deliberately art-directed presentation rather than generic AI-looking environments.
-- Mobile-first controls and performance budgets for Android and iOS.
-- A polished, unusual main lobby as the first production milestone.
+- A distinctive, believable Gulf-inspired open world.
+- Convincing vehicle handling, drifting, street races, and customization.
+- Premium art direction, not generic low-poly placeholder visuals.
+- Mobile-first controls and performance budgets.
+- A polished lobby and garage before expanding the world.
 
-## Production principles
+## Development principles
 
-1. Use properly licensed, high-quality assets and record their source and license before integration.
-2. Validate every asset in Unreal Engine 5 and test mobile performance before expanding its use.
-3. Keep source files, configuration, and documentation versioned. Do not commit generated build output or derived caches.
-4. Report only verified progress. Screenshots must come from the actual editor or running game.
-5. Protect unrelated repositories. DARKLANE is developed independently.
+1. Prioritize quality and coherent art direction over rushing content.
+2. Use licensed assets and record their source and license.
+3. Profile on representative Android devices early.
+4. Keep the renderer and feature set compatible with mobile targets.
+5. Report only verified builds and genuine screenshots.
 
-## First milestone: lobby foundation
+## Project structure
 
-1. Verify the UE 5.8 build environment and mobile rendering baseline.
-2. Select and validate lobby environment and hero-vehicle assets.
-3. Establish the project structure, input/UI framework, lighting, and mobile scalability settings.
-4. Build and test the first real lobby scene on target devices.
+- `Scenes/` - Godot scenes.
+- `Scripts/` - GDScript gameplay and UI logic.
+- `Assets/` - imported art, audio, and environment assets.
+- `Docs/` - roadmap, setup, and production notes.
 
 ## Documentation
 
+- [Godot build setup](Docs/GODOT_BUILD_SETUP.md)
 - [Production roadmap](Docs/PROJECT_PLAN.md)
-- [Build setup](Docs/BUILD_SETUP.md)
-- [Linux cloud build path](Docs/LINUX_BUILD_PATH.md)
-- [Project structure](Docs/PROJECT_STRUCTURE.md)
-- [Lobby direction](Docs/LOBBY_DIRECTION.md)
 - [Asset sourcing policy](Docs/ASSET_POLICY.md)
 - [Asset register](Docs/ASSET_REGISTER.md)
-- [Researched asset candidates](Docs/ASSET_CANDIDATES.md)
-- [Screenshot evidence standard](Docs/SCREENSHOT_EVIDENCE.md)
 
-## Engine compatibility
+## Engine
 
-The project targets Unreal Engine 5.8. The target files pin BuildSettingsVersion.V7 and EngineIncludeOrderVersion.Unreal5_8; keep the installed editor and build tools on this version unless the project is deliberately upgraded.
+The project targets Godot 4.4.1 and starts with the Compatibility renderer to establish a mobile-friendly baseline. Renderer decisions may change only after profiling the actual target devices.
