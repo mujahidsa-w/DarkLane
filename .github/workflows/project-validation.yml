@@ -28,8 +28,10 @@ jobs:
           test -f project.godot
           test -f Scenes/MainMenu.tscn
           test -f Scenes/GarageBlockout.tscn
+          test -f Scenes/GarageCapture.tscn
           test -f Scripts/MainMenu.gd
           test -f Scripts/GarageBlockout.gd
+          test -f Scripts/GarageCapture.gd
           grep -q 'run/main_scene="res://Scenes/MainMenu.tscn"' project.godot
           grep -q 'renderer/rendering_method="gl_compatibility"' project.godot
 
@@ -38,3 +40,23 @@ jobs:
 
       - name: Run project startup smoke test
         run: timeout 30s godot --headless --path . --quit-after 3
+
+      - name: Install virtual display and software renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+
+      - name: Render real garage screenshot
+        run: |
+          mkdir -p screenshots
+          xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --resolution 1280x720 res://Scenes/GarageCapture.tscn
+          test -s /tmp/darklane-garage.png
+          cp /tmp/darklane-garage.png screenshots/darklane-garage.png
+
+      - name: Upload rendered screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: darklane-garage-screenshot
+          path: screenshots/darklane-garage.png
+          if-no-files-found: error
+          retention-days: 14
