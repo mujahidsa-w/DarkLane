@@ -36,10 +36,20 @@ jobs:
           grep -q 'renderer/rendering_method="gl_compatibility"' project.godot
 
       - name: Import and parse project in headless mode
-        run: godot --headless --editor --path . --quit
+        run: |
+          set -o pipefail
+          godot --headless --editor --path . --quit 2>&1 | tee /tmp/godot-import.log
+          if grep -E "SCRIPT ERROR|ERROR: Failed to load script" /tmp/godot-import.log; then
+            exit 1
+          fi
 
       - name: Run project startup smoke test
-        run: timeout 30s godot --headless --path . --quit-after 3
+        run: |
+          set -o pipefail
+          timeout 30s godot --headless --path . --quit-after 3 2>&1 | tee /tmp/godot-smoke.log
+          if grep -E "SCRIPT ERROR|ERROR: Failed to load script" /tmp/godot-smoke.log; then
+            exit 1
+          fi
 
       - name: Install virtual display and software renderer
         run: |
