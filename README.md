@@ -6,7 +6,7 @@ DARKLANE is an open-world, Gulf-inspired driving game in development for **Unrea
 
 ## Current repository status
 
-The repository now contains an initial Unreal project descriptor, a minimal C++ runtime module, baseline configuration, production documentation, and a GitHub Actions scaffold-validation workflow.
+The repository now contains an initial Unreal project descriptor, a minimal C++ runtime module, a native lobby navigation UI shell, baseline Android/iOS configuration, production documentation, and a GitHub Actions scaffold-validation workflow.
 
 **Important:** this is a source scaffold, not yet a verified playable build. It does not contain a completed lobby map, vehicle assets, final UI, packaged Android/iOS builds, or genuine in-engine screenshots. The C++ project has not yet been compiled in Unreal Editor.
 
@@ -37,6 +37,7 @@ The repository now contains an initial Unreal project descriptor, a minimal C++ 
 
 - [Production roadmap](Docs/PROJECT_PLAN.md)
 - [Project structure](Docs/PROJECT_STRUCTURE.md)
+- [Lobby direction](Docs/LOBBY_DIRECTION.md)
 - [Asset sourcing policy](Docs/ASSET_POLICY.md)
 - [Asset register](Docs/ASSET_REGISTER.md)
 - [Screenshot evidence standard](Docs/SCREENSHOT_EVIDENCE.md)
