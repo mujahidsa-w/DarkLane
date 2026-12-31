@@ -28,7 +28,7 @@ The repository now contains an initial Unreal project descriptor, a minimal C++ 
 
 ## First milestone: lobby foundation
 
-1. Confirm the exact installed UE5 version and mobile rendering baseline.
+1. Verify the UE 5.8 build environment and mobile rendering baseline.
 2. Select and validate lobby environment and hero-vehicle assets.
 3. Establish the project structure, input/UI framework, lighting, and mobile scalability settings.
 4. Build and test the first real lobby scene on target devices.
