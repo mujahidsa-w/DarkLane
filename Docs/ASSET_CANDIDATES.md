@@ -13,3 +13,11 @@ These are research candidates only. None has been acquired, imported, or approve
 ## Selection rule
 
 Do not choose a final hero vehicle or lobby environment from thumbnails alone. Inspect the downloaded content in Unreal Editor, review the license, test materials and collisions, and profile on a representative phone. Paid assets require explicit purchase approval and must never be copied into this public repository unless their license permits it.
+
+
+## Additional high-end lobby candidates
+
+| Candidate | Intended use | Cost shown during research | Important checks | Status |
+|---|---|---:|---|---|
+| [Parking Garage & Parking Lot Environment](https://www.fab.com/listings/718489f5-6e2e-4668-9e41-066f0d747b38) | Potential premium 3D lobby location and vehicle display | Price/license not confirmed | Listing describes 200+ assets, vehicles, a demo scene, Nanite/Lumen support, and game/cinematic use. Must inspect actual assets and strip desktop-heavy rendering for mobile. | Requires review and purchase approval if paid |
+| [Riyadh City - Detailed Urban Environment](https://www.fab.com/listings/bc3bc734-ec9b-4270-8647-8acc4a9b3faa) | Modern Gulf-inspired skyline and urban backdrop | Professional license; price not confirmed | Confirm exact included city area, seller terms, file formats, UE import quality, and whether the package is suitable for a shipped game. | Requires license review |
