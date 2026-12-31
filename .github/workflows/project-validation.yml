@@ -42,7 +42,12 @@ jobs:
           test -f Source/DarkLane/DLPlayerController.cpp
           test -f Config/DefaultEngine.ini
           test -f Config/DefaultGame.ini
-          echo "Required project scaffold files are present"
+          grep -q '"EngineAssociation": "5.8"' DarkLane.uproject
+          grep -q 'BuildSettingsVersion.V7' Source/DarkLane.Target.cs
+          grep -q 'BuildSettingsVersion.V7' Source/DarkLaneEditor.Target.cs
+          grep -q 'EngineIncludeOrderVersion.Unreal5_8' Source/DarkLane.Target.cs
+          grep -q 'EngineIncludeOrderVersion.Unreal5_8' Source/DarkLaneEditor.Target.cs
+          echo "Required project scaffold files and UE 5.8 target settings are present"
 
       - name: Validate startup and mobile identifiers
         run: |
