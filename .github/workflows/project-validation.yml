@@ -36,6 +36,10 @@ jobs:
           test -f Source/DarkLane/DarkLane.cpp
           test -f Source/DarkLane/DLGameMode.h
           test -f Source/DarkLane/DLGameMode.cpp
+          test -f Source/DarkLane/DLMainMenuWidget.h
+          test -f Source/DarkLane/DLMainMenuWidget.cpp
+          test -f Source/DarkLane/DLPlayerController.h
+          test -f Source/DarkLane/DLPlayerController.cpp
           test -f Config/DefaultEngine.ini
           test -f Config/DefaultGame.ini
           echo "Required project scaffold files are present"
