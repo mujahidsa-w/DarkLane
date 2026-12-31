@@ -5,6 +5,7 @@
 #include "Components/Button.h"
 #include "Components/Overlay.h"
 #include "Components/OverlaySlot.h"
+#include "Components/SizeBox.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/VerticalBoxSlot.h"
@@ -28,7 +29,11 @@ void UDLMainMenuWidget::NativeOnInitialized()
     UBorder* Panel = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("MainPanel"));
     Panel->SetPadding(FMargin(34.0f, 30.0f));
     Panel->SetBrushColor(FLinearColor(0.035f, 0.043f, 0.055f, 0.97f));
-    UOverlaySlot* PanelSlot = Root->AddChildToOverlay(Panel);
+    USizeBox* PanelSize = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass(), TEXT("PanelSize"));
+    PanelSize->SetWidthOverride(420.0f);
+    PanelSize->SetMinDesiredWidth(320.0f);
+    PanelSize->SetContent(Panel);
+    UOverlaySlot* PanelSlot = Root->AddChildToOverlay(PanelSize);
     PanelSlot->SetHorizontalAlignment(HAlign_Center);
     PanelSlot->SetVerticalAlignment(VAlign_Center);
 
@@ -71,7 +76,11 @@ void UDLMainMenuWidget::NativeOnInitialized()
         ButtonLabel->SetFont(ButtonFont);
         Button->AddChild(ButtonLabel);
 
-        UVerticalBoxSlot* ButtonSlot = Content->AddChildToVerticalBox(Button);
+        USizeBox* ButtonSize = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
+        ButtonSize->SetHeightOverride(54.0f);
+        ButtonSize->SetContent(Button);
+
+        UVerticalBoxSlot* ButtonSlot = Content->AddChildToVerticalBox(ButtonSize);
         ButtonSlot->SetPadding(FMargin(0.0f, 7.0f));
         ButtonSlot->SetHorizontalAlignment(HAlign_Fill);
         return Button;
