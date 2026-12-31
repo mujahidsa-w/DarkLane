@@ -46,4 +46,4 @@ The repository now contains an initial Unreal project descriptor, a minimal C++ 
 
 ## Engine compatibility
 
-The project descriptor leaves the engine association open so it can be linked to the installed Unreal Engine 5 version. The C++ target files currently use UE 5.4 build/include-order settings; align them with the exact engine version before compiling if needed.
+The project targets Unreal Engine 5.8. The target files pin BuildSettingsVersion.V7 and EngineIncludeOrderVersion.Unreal5_8; keep the installed editor and build tools on this version unless the project is deliberately upgraded.
