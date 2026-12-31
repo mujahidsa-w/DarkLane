@@ -14,7 +14,7 @@ The local player controller creates a native UMG menu at runtime. The current me
 
 ## Engine compatibility
 
-The project descriptor intentionally leaves `EngineAssociation` empty so it can be associated with the Unreal Engine 5 installation available to the developer. The target files currently use UnrealBuildTool's UE 5.4 build/include-order settings. If the chosen installed engine is older or newer, regenerate project files and align the target settings with that exact engine version before compiling.
+The project descriptor is associated with Unreal Engine 5.8. Both targets use BuildSettingsVersion.V7 and EngineIncludeOrderVersion.Unreal5_8. Keep the editor and build tools on UE 5.8 unless the project is deliberately upgraded.
 
 ## Current limitations
 
