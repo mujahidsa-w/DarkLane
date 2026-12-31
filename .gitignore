@@ -1,0 +1,31 @@
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+.vscode/
+
+# Build and packaging output
+Build/
+Releases/
+*.ipa
+*.apk
+*.aab
+*.obb
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+*.sln
+*.xcodeproj/
+*.xcworkspace/
+
+# Local-only configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.keystore
