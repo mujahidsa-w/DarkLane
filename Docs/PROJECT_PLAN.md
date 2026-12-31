@@ -23,8 +23,8 @@
 
 ## Milestone 0: project foundation
 
-- [ ] Confirm exact installed UE5 minor version and source-control workflow.
-- [ ] Open the project in that UE5 installation and compile the C++ module.
+- [x] Pin the project descriptor and C++ targets to Unreal Engine 5.8.
+- [ ] Verify UE 5.8 is available in the build environment, open the project, and compile the C++ module.
 - [x] Add initial Android/iOS identifiers and baseline platform settings.
 - [x] Establish naming conventions, folder layout, and asset register.
 - [x] Add automated repository and project-descriptor checks.
