@@ -1,21 +1,19 @@
-# Unreal Project Structure
+# Godot Project Structure
 
-The repository contains an initial source-first Unreal Engine project descriptor, a minimal C++ runtime module, and a native C++ lobby navigation shell.
+DARKLANE is a Godot 4.4.1 project using GDScript and the Compatibility renderer as the initial mobile baseline.
 
-- `DarkLane.uproject`: Unreal project descriptor.
-- `Source/DarkLane/`: runtime module, initial game mode, local player controller, and native lobby widget.
-- `Config/`: baseline engine, game, input, Android, and iOS settings.
+- `project.godot`: Godot project descriptor and renderer/display settings.
+- `Scenes/`: Godot scenes, beginning with `MainMenu.tscn`.
+- `Scripts/`: GDScript logic, beginning with `MainMenu.gd`.
+- `Assets/`: imported models, textures, materials, audio, and other game assets.
 - `Docs/`: production roadmap, lobby direction, asset sourcing policy, and evidence standards.
-- `.github/workflows/`: repository scaffold validation.
+- `.github/workflows/`: Linux-based Godot import and startup validation.
+- `.gitattributes`: Git LFS rules for large binary art and media sources.
 
-## Current lobby implementation
+## Current implementation
 
-The local player controller creates a native UMG menu at runtime. The current menu has PLAY, GARAGE, WORLD, and SETTINGS buttons. These are navigation placeholders; each reports that its gameplay system is not implemented. The widget is not yet visually validated in Unreal Editor.
-
-## Engine compatibility
-
-The project descriptor is associated with Unreal Engine 5.8. Both targets use BuildSettingsVersion.V7 and EngineIncludeOrderVersion.Unreal5_8. Keep the editor and build tools on UE 5.8 unless the project is deliberately upgraded.
+The main scene loads a responsive menu shell built in GDScript. The ENTER WORLD and GARAGE buttons currently display a notice because their gameplay systems are not implemented. The interface has passed a Godot 4.4.1 headless import and startup smoke test in GitHub Actions.
 
 ## Current limitations
 
-There is no authored 3D lobby map, final vehicle, final UI art, traffic system, driving physics, multiplayer, mobile package, or verified in-engine screenshot. The source has not yet been compiled in an Unreal Engine environment. The GitHub validation workflow checks repository structure and project descriptor validity; it does not compile Unreal C++.
+There is no authored 3D lobby, final vehicle, traffic system, driving physics, multiplayer, mobile package, or verified in-engine screenshot. Headless CI validates project parsing and startup only; it does not prove visual quality or device performance.
