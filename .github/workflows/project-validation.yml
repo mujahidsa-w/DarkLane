@@ -49,7 +49,8 @@ jobs:
       - name: Render real garage screenshot
         run: |
           mkdir -p screenshots
-          xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --resolution 1280x720 res://Scenes/GarageCapture.tscn
+          sed -i 's#run/main_scene="res://Scenes/MainMenu.tscn"#run/main_scene="res://Scenes/GarageCapture.tscn"#' project.godot
+          timeout 60s xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --resolution 1280x720
           test -s /tmp/darklane-garage.png
           cp /tmp/darklane-garage.png screenshots/darklane-garage.png
 
