@@ -4,7 +4,7 @@
 
 - Genre: open-world driving and lifestyle simulation.
 - Setting: fictional Gulf-inspired city and surrounding roads/desert/coast.
-- Engine: Unreal Engine 5 (minor version still to be confirmed against the actual build environment).
+- Engine: Unreal Engine 5.8.
 - Targets: Android and iOS.
 - First playable milestone: premium main lobby with a hero vehicle and working navigation.
 
