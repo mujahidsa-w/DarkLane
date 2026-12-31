@@ -36,6 +36,7 @@ The repository now contains an initial Unreal project descriptor, a minimal C++ 
 ## Documentation
 
 - [Production roadmap](Docs/PROJECT_PLAN.md)
+- [Build setup](Docs/BUILD_SETUP.md)
 - [Project structure](Docs/PROJECT_STRUCTURE.md)
 - [Lobby direction](Docs/LOBBY_DIRECTION.md)
 - [Asset sourcing policy](Docs/ASSET_POLICY.md)
