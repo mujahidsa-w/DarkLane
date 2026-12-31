@@ -44,6 +44,51 @@ jobs:
           test -f Config/DefaultGame.ini
           echo "Required project scaffold files are present"
 
+      - name: Validate startup and mobile identifiers
+        run: |
+          grep -q '^EditorStartupMap=/Engine/Maps/Entry
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
+            echo "Merge conflict markers found"
+            exit 1
+          fi
+          git diff --check
+ Config/DefaultEngine.ini
+          grep -q '^GameDefaultMap=/Engine/Maps/Entry
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
+            echo "Merge conflict markers found"
+            exit 1
+          fi
+          git diff --check
+ Config/DefaultEngine.ini
+          grep -q '^GlobalDefaultGameMode=/Script/DarkLane.DLGameMode
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
+            echo "Merge conflict markers found"
+            exit 1
+          fi
+          git diff --check
+ Config/DefaultEngine.ini
+          grep -q '^PackageName=com.mujahidsa.darklane
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
+            echo "Merge conflict markers found"
+            exit 1
+          fi
+          git diff --check
+ Config/DefaultEngine.ini
+          grep -q '^BundleIdentifier=com.mujahidsa.darklane
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
+            echo "Merge conflict markers found"
+            exit 1
+          fi
+          git diff --check
+ Config/DefaultEngine.ini
+          grep -q 'filter=lfs' .gitattributes
+          echo "Startup map, game mode, mobile identifiers, and LFS rules are present"
+
       - name: Check whitespace and conflict markers
         run: |
           if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
