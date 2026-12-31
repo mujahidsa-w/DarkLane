@@ -2,9 +2,7 @@
 
 ## 1. Confirm the engine version
 
-The repository is a UE5 source scaffold. Before compiling, choose one installed Unreal Engine 5 minor version and use it consistently for the editor, project files, plugins, and packaging toolchains.
-
-The C++ target files currently use UE 5.4 build/include-order settings. If using another minor version, regenerate project files and align those target settings with the installed engine before compiling.
+The project is pinned to Unreal Engine 5.8. Both C++ targets use BuildSettingsVersion.V7 and EngineIncludeOrderVersion.Unreal5_8. Install UE 5.8 for the first compile; if upgrading later, update the project association and both target files together.
 
 ## 2. Open and compile the project
 
