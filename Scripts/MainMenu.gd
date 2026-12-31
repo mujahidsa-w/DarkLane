@@ -123,6 +123,6 @@ func _add_action(parent: Container, caption: String, primary: bool) -> void:
 	parent.add_child(button)
 
 func _open_garage() -> void:
-	var result := get_tree().change_scene_to_file("res://Scenes/GarageBlockout.tscn")
+	var result: Error = get_tree().change_scene_to_file("res://Scenes/GarageBlockout.tscn")
 	if result != OK:
 		push_error("Could not open the DARKLANE garage scene.")
