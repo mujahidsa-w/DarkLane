@@ -1,4 +1,4 @@
-name: DARKLANE Project Validation
+name: DARKLANE Godot Validation
 
 on:
   push:
@@ -8,61 +8,31 @@ on:
   workflow_dispatch:
 
 jobs:
-  validate-project-scaffold:
+  validate-godot-project:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          lfs: true
 
-      - name: Validate Unreal project descriptor
+      - name: Install Godot 4.4.1
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
+          wget -q "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.4.1-stable_linux.x86_64
+          sudo mv godot-bin/Godot_v4.4.1-stable_linux.x86_64 /usr/local/bin/godot
 
-          project = Path("DarkLane.uproject")
-          data = json.loads(project.read_text(encoding="utf-8"))
-          assert data.get("FileVersion") == 3, "Unexpected .uproject FileVersion"
-          modules = data.get("Modules", [])
-          assert any(m.get("Name") == "DarkLane" for m in modules), "DarkLane module missing"
-          print("Unreal project descriptor: valid JSON and module declaration found")
-          PY
-
-      - name: Verify required source and configuration files
+      - name: Validate project files
         run: |
-          test -f Source/DarkLane.Target.cs
-          test -f Source/DarkLaneEditor.Target.cs
-          test -f Source/DarkLane/DarkLane.Build.cs
-          test -f Source/DarkLane/DarkLane.cpp
-          test -f Source/DarkLane/DLGameMode.h
-          test -f Source/DarkLane/DLGameMode.cpp
-          test -f Source/DarkLane/DLMainMenuWidget.h
-          test -f Source/DarkLane/DLMainMenuWidget.cpp
-          test -f Source/DarkLane/DLPlayerController.h
-          test -f Source/DarkLane/DLPlayerController.cpp
-          test -f Config/DefaultEngine.ini
-          test -f Config/DefaultGame.ini
-          grep -q '"EngineAssociation": "5.8"' DarkLane.uproject
-          grep -q 'BuildSettingsVersion.V7' Source/DarkLane.Target.cs
-          grep -q 'BuildSettingsVersion.V7' Source/DarkLaneEditor.Target.cs
-          grep -q 'EngineIncludeOrderVersion.Unreal5_8' Source/DarkLane.Target.cs
-          grep -q 'EngineIncludeOrderVersion.Unreal5_8' Source/DarkLaneEditor.Target.cs
-          echo "Required project scaffold files and UE 5.8 target settings are present"
+          test -f project.godot
+          test -f Scenes/MainMenu.tscn
+          test -f Scripts/MainMenu.gd
+          grep -q 'run/main_scene="res://Scenes/MainMenu.tscn"' project.godot
+          grep -q 'renderer/rendering_method="gl_compatibility"' project.godot
 
-      - name: Validate startup and mobile identifiers
-        run: |
-          grep -q '^EditorStartupMap=/Engine/Maps/Entry$' Config/DefaultEngine.ini
-          grep -q '^GameDefaultMap=/Engine/Maps/Entry$' Config/DefaultEngine.ini
-          grep -q '^GlobalDefaultGameMode=/Script/DarkLane.DLGameMode$' Config/DefaultEngine.ini
-          grep -q '^PackageName=com.mujahidsa.darklane$' Config/DefaultEngine.ini
-          grep -q '^BundleIdentifier=com.mujahidsa.darklane$' Config/DefaultEngine.ini
-          grep -q 'filter=lfs' .gitattributes
-          echo "Startup map, game mode, mobile identifiers, and LFS rules are present"
+      - name: Import and parse project in headless mode
+        run: godot --headless --editor --path . --quit
 
-      - name: Check whitespace and conflict markers
-        run: |
-          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' Source Config Docs; then
-            echo "Merge conflict markers found"
-            exit 1
-          fi
-          git diff --check
+      - name: Run project startup smoke test
+        run: timeout 30s godot --headless --path . --quit-after 3
