@@ -57,7 +57,7 @@ void UDLMainMenuWidget::NativeOnInitialized()
     Subtitle->SetJustification(ETextJustify::Center);
     Content->AddChildToVerticalBox(Subtitle);
 
-    auto AddMenuButton = [this, Content](const TCHAR* Label, const FName WidgetName, FOnButtonClickedEvent::FDelegate Handler)
+    auto AddMenuButton = [this, Content](const TCHAR* Label, const FName WidgetName) -> UButton*
     {
         UButton* Button = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), WidgetName);
         Button->SetBackgroundColor(FLinearColor(0.12f, 0.15f, 0.19f, 1.0f));
@@ -70,17 +70,24 @@ void UDLMainMenuWidget::NativeOnInitialized()
         ButtonFont.Size = 18;
         ButtonLabel->SetFont(ButtonFont);
         Button->AddChild(ButtonLabel);
-        Button->OnClicked.Add(Handler);
 
         UVerticalBoxSlot* ButtonSlot = Content->AddChildToVerticalBox(Button);
         ButtonSlot->SetPadding(FMargin(0.0f, 7.0f));
         ButtonSlot->SetHorizontalAlignment(HAlign_Fill);
+        return Button;
     };
 
-    AddMenuButton(TEXT("PLAY"), TEXT("PlayButton"), FOnButtonClickedEvent::CreateUObject(this, &UDLMainMenuWidget::HandlePlayPressed));
-    AddMenuButton(TEXT("GARAGE"), TEXT("GarageButton"), FOnButtonClickedEvent::CreateUObject(this, &UDLMainMenuWidget::HandleGaragePressed));
-    AddMenuButton(TEXT("WORLD"), TEXT("WorldButton"), FOnButtonClickedEvent::CreateUObject(this, &UDLMainMenuWidget::HandleWorldPressed));
-    AddMenuButton(TEXT("SETTINGS"), TEXT("SettingsButton"), FOnButtonClickedEvent::CreateUObject(this, &UDLMainMenuWidget::HandleSettingsPressed));
+    UButton* PlayButton = AddMenuButton(TEXT("PLAY"), TEXT("PlayButton"));
+    PlayButton->OnClicked.AddDynamic(this, &UDLMainMenuWidget::HandlePlayPressed);
+
+    UButton* GarageButton = AddMenuButton(TEXT("GARAGE"), TEXT("GarageButton"));
+    GarageButton->OnClicked.AddDynamic(this, &UDLMainMenuWidget::HandleGaragePressed);
+
+    UButton* WorldButton = AddMenuButton(TEXT("WORLD"), TEXT("WorldButton"));
+    WorldButton->OnClicked.AddDynamic(this, &UDLMainMenuWidget::HandleWorldPressed);
+
+    UButton* SettingsButton = AddMenuButton(TEXT("SETTINGS"), TEXT("SettingsButton"));
+    SettingsButton->OnClicked.AddDynamic(this, &UDLMainMenuWidget::HandleSettingsPressed);
 
     StatusText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("PrototypeStatus"));
     StatusText->SetText(FText::FromString(TEXT("LOBBY UI PROTOTYPE  |  GAMEPLAY SYSTEMS NOT CONNECTED")));
