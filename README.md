@@ -40,6 +40,7 @@ The repository now contains an initial Unreal project descriptor, a minimal C++ 
 - [Lobby direction](Docs/LOBBY_DIRECTION.md)
 - [Asset sourcing policy](Docs/ASSET_POLICY.md)
 - [Asset register](Docs/ASSET_REGISTER.md)
+- [Researched asset candidates](Docs/ASSET_CANDIDATES.md)
 - [Screenshot evidence standard](Docs/SCREENSHOT_EVIDENCE.md)
 
 ## Engine compatibility
