@@ -27,7 +27,9 @@ jobs:
         run: |
           test -f project.godot
           test -f Scenes/MainMenu.tscn
+          test -f Scenes/GarageBlockout.tscn
           test -f Scripts/MainMenu.gd
+          test -f Scripts/GarageBlockout.gd
           grep -q 'run/main_scene="res://Scenes/MainMenu.tscn"' project.godot
           grep -q 'renderer/rendering_method="gl_compatibility"' project.godot
 
