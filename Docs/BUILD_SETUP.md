@@ -4,17 +4,19 @@
 
 The project is pinned to Unreal Engine 5.8. Both C++ targets use BuildSettingsVersion.V7 and EngineIncludeOrderVersion.Unreal5_8. Install UE 5.8 for the first compile; if upgrading later, update the project association and both target files together.
 
-## 2. Open and compile the project
+## 2. Linux-first editor build path
 
-1. Install the selected Unreal Engine version and its C++ development components.
-2. Clone this repository with Git LFS installed and enabled.
-3. Open `DarkLane.uproject` in Unreal Editor.
-4. Allow Unreal to associate the project with the installed engine and generate project files if prompted.
-5. Build the `DarkLaneEditor` target in the generated IDE solution.
-6. Open the project and confirm the default entry map loads and the native lobby UI appears in Play In Editor.
-7. Record the exact engine version and any compiler warnings/errors in the project issue tracker.
+Windows is not a project requirement. Unreal Engine supports Linux development, so the preferred route for this project is a Linux cloud machine or a Linux self-hosted GitHub Actions runner with the matching UE 5.8 Linux installation.
 
-Do not treat the source scaffold as compiled until this has succeeded in the actual Unreal toolchain.
+1. Provision a Linux x64 machine with UE 5.8 installed, the engine's bundled toolchain/dependencies, Git, and Git LFS.
+2. Clone this repository with Git LFS enabled.
+3. Generate project files if needed, then compile the editor target using the engine's Linux build scripts (the exact command must match the installed UE 5.8 build).
+4. Launch the project with `Engine/Binaries/Linux/UnrealEditor` and verify the entry map and native lobby UI.
+5. Capture screenshots from the real editor or running build and record compiler output.
+
+Epic's Linux documentation describes both precompiled installed builds and source builds. A source build is substantially heavier and should not be the first choice for a cloud CI machine.
+
+Do not treat the source scaffold as compiled until this has succeeded in the actual Unreal toolchain. See [Linux build path](LINUX_BUILD_PATH.md) for runner requirements and limitations.
 
 ## 3. Android
 
