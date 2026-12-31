@@ -81,7 +81,7 @@ func _build_interface() -> void:
 	description.add_theme_color_override("font_color", MUTED)
 	content.add_child(description)
 
-	var actions := VBoxContainer.new() if compact else HBoxContainer.new()
+	var actions: Container = VBoxContainer.new() if compact else HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 12)
 	content.add_child(actions)
 	_add_action(actions, "ENTER WORLD", true)
