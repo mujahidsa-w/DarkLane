@@ -5,11 +5,11 @@ DARKLANE will use high-quality, production-ready assets where practical. No asse
 ## Required checks before integration
 
 1. **Provenance:** record the exact marketplace/product page and creator.
-2. **License:** record the license type, permitted platforms, redistribution limits, attribution requirements, and purchase/receipt reference where applicable.
-3. **Engine compatibility:** verify the supported Unreal Engine version and required plugins.
-4. **Technical quality:** inspect geometry, UVs, texture resolution, material graphs, collision, scale, and animation/rigger quality where relevant.
+2. **License:** record the license type, permitted platforms, redistribution limits, attribution requirements, and acquisition status.
+3. **Godot compatibility:** prefer glTF/GLB for 3D scenes and materials. FBX or source formats may be considered when conversion is reliable.
+4. **Technical quality:** inspect geometry, UVs, texture resolution, PBR materials, collision, scale, pivots, and animation/rig quality.
 5. **Mobile suitability:** measure texture memory, shader complexity, draw calls, polygon count, transparency, and runtime cost on target devices.
-6. **Visual consistency:** check that the asset fits the game's grounded Gulf-inspired art direction and does not look stylistically mismatched.
+6. **Visual consistency:** check that the asset fits the grounded Gulf-inspired art direction and does not look stylistically mismatched.
 
 ## Asset register
 
@@ -18,8 +18,8 @@ Maintain one entry per third-party asset with:
 - Asset name and category
 - Creator and source URL
 - License and acquisition status
-- Supported UE version
-- Included formats and dependencies
+- Original and imported formats
+- Dependencies and conversion notes
 - Mobile optimization notes
 - Approval status and reviewer notes
 
@@ -28,5 +28,5 @@ Maintain one entry per third-party asset with:
 - Do not commit marketplace content unless its license permits storage in this repository and access is appropriately restricted.
 - Never upload paid assets, source packages, credentials, or private keys to a public repository.
 - Prefer optimized source assets and documented import settings.
-- Keep placeholder assets clearly labeled and never describe them as final-quality content.
-- Re-check license terms before release or distribution.
+- Do not assume Unreal marketplace packages are directly compatible with Godot.
+- Paid assets require explicit purchase approval.
